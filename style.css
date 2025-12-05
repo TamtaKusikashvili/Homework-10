@@ -1,0 +1,313 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body,
+html {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.sky {
+  height: 40%;
+  background-color: skyblue;
+  animation-name: colorchange;
+  animation-duration: 60s;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+.cloud_up {
+  width: auto;
+  height: auto;
+  position: absolute;
+  z-index: 3;
+  left: 0px;
+  top: 0;
+  opacity: 0.5;
+  animation-name: wind;
+  animation-duration: 80s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in;
+  animation-direction: reverse;
+}
+
+.cloud_middle {
+  width: auto;
+  height: 300px;
+  position: absolute;
+  opacity: 0.7;
+  z-index: 0;
+  top: 200px;
+  animation-name: wind;
+  animation-duration: 60s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in;
+  animation-direction: reverse;
+}
+.cloud_down {
+  width: auto;
+  height: 500px;
+  position: absolute;
+  z-index: 1;
+  top: 300px;
+  animation-name: wind;
+  animation-duration: 50s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in;
+  animation-direction: reverse;
+}
+.sun {
+  width: 300px;
+  height: 300px;
+  top: 700px;
+  border-radius: 50%;
+  background-color: gold;
+  position: absolute;
+  animation-name: updown;
+  animation-duration: 60s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in;
+}
+.trees {
+  position: absolute;
+  z-index: 2;
+  bottom: 40%;
+  left: 0%;
+  width: 100%;
+  height: 60%;
+}
+
+.way_box {
+  height: 30%;
+  background-color: snow;
+  width: 100%;
+}
+
+.santa {
+  width: 1000px;
+  height: 1000px;
+  position: absolute;
+  opacity: 1;
+  z-index: 3;
+  left: 0;
+  bottom: 0px;
+  animation-name: slide;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in;
+  overflow: hidden;
+}
+.santa2 {
+  width: 1000px;
+  height: 1000px;
+  position: absolute;
+  opacity: 0;
+  z-index: 3;
+  left: 50%;
+  bottom: 0x;
+  animation-name: jump;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in;
+  overflow: hidden;
+}
+@keyframes colorchange {
+  0% {
+    background-color: rgb(243, 221, 166);
+  }
+  40% {
+    background-color: skyblue;
+  }
+  90% {
+    background-color: rgb(97, 181, 214);
+  }
+  95% {
+    background-color: rgb(6, 42, 56);
+  }
+  100% {
+    background-color: rgb(2, 2, 44);
+  }
+}
+
+@keyframes updown {
+  0% {
+    left: 30%;
+    top: 700px;
+  }
+
+  40% {
+    left: 50%;
+    top: 50px;
+  }
+  60% {
+    left: 60%;
+    top: 50px;
+  }
+
+  100% {
+    left: 80%;
+    top: 700px;
+  }
+}
+
+@keyframes wind {
+  from {
+    left: 0%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@keyframes slide {
+  0% {
+    left: 0%;
+    bottom: 0%;
+    opacity: 2;
+    visibility: visible;
+  }
+  40% {
+    left: 40%;
+    bottom: 0%;
+    opacity: 2;
+    visibility: visible;
+  }
+  55% {
+    left: 55%;
+    bottom: 50%;
+    opacity: 0;
+    visibility: hidden;
+  }
+  60% {
+    left: 55%;
+    bottom: 0%;
+    opacity: 2;
+    visibility: visible;
+  }
+  100% {
+    bottom: 0%;
+    left: 100%;
+    opacity: 2;
+    visibility: visible;
+  }
+}
+@keyframes jump {
+  0% {
+    left: 0%;
+    bottom: 0%;
+    opacity: 0;
+    visibility: hidden;
+  }
+  40% {
+    left: 40%;
+    bottom: 0%;
+    opacity: 0;
+    visibility: hidden;
+  }
+  55% {
+    left: 55%;
+    bottom: 50%;
+    opacity: 2;
+    visibility: visible;
+  }
+  60% {
+    left: 55%;
+    bottom: 0%;
+    opacity: 0;
+    visibility: hidden;
+  }
+  100% {
+    bottom: 0%;
+    left: 100%;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.snowflake {
+  position: absolute;
+  top: -5vh;
+  width: 5vw;
+  height: 5vw;
+  max-width: 10px;
+  max-height: 10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: fall linear infinite;
+  filter: blur(1px);
+}
+
+/* FALL ANIMATION */
+@keyframes fall {
+  0% {
+    transform: translateY(-5vh) translateX(0);
+  }
+  100% {
+    transform: translateY(110vh) translateX(5vw);
+  }
+}
+
+.snowflake:nth-child(1) {
+  left: 2vw;
+  animation-duration: 9s;
+  animation-delay: 0s;
+  width: 0.6vw;
+  height: 0.6vw;
+}
+.snowflake:nth-child(2) {
+  left: 8vw;
+  animation-duration: 12s;
+  animation-delay: 2s;
+}
+.snowflake:nth-child(3) {
+  left: 15vw;
+  animation-duration: 10s;
+  animation-delay: 1s;
+}
+.snowflake:nth-child(4) {
+  left: 20vw;
+  animation-duration: 14s;
+  animation-delay: 3s;
+}
+.snowflake:nth-child(5) {
+  left: 30vw;
+  animation-duration: 11s;
+  animation-delay: 0s;
+}
+.snowflake:nth-child(6) {
+  left: 40vw;
+  animation-duration: 13s;
+  animation-delay: 4s;
+}
+.snowflake:nth-child(7) {
+  left: 50vw;
+  animation-duration: 10s;
+  animation-delay: 2s;
+}
+.snowflake:nth-child(8) {
+  left: 60vw;
+  animation-duration: 12s;
+  animation-delay: 1s;
+}
+.snowflake:nth-child(9) {
+  left: 70vw;
+  animation-duration: 9s;
+  animation-delay: 3s;
+}
+.snowflake:nth-child(10) {
+  left: 80vw;
+  animation-duration: 14s;
+  animation-delay: 2s;
+}
